@@ -1,0 +1,101 @@
+import pygame as pg
+import sys
+
+def check_user():
+    for event in pg.event.get():
+        # If the user wants to exit, stop the game
+        if event.type == pg.QUIT:
+            pg.quit()
+            sys.exit()
+        elif event.type == pg.KEYDOWN:
+            check_keydown_events(event)
+        elif event.type == pg.KEYUP:
+            check_keyup_events(event)
+
+def check_keydown_events(event):
+    global player_2_speed, player_1_speed
+    
+    if event.key == pg.K_UP:
+        player_2_speed = -6
+    if event.key == pg.K_DOWN:
+        player_2_speed = 6
+    if event.key == pg.K_w:
+        player_1_speed = -6
+    if event.key == pg.K_s:
+        player_1_speed = 6    
+
+def check_keyup_events(event):
+    global player_2_speed, player_1_speed
+    
+    if event.key == pg.K_UP:
+        player_2_speed = 0
+    if event.key == pg.K_DOWN:
+        player_2_speed = 0
+    if event.key == pg.K_w:
+        player_1_speed = 0
+    if event.key == pg.K_s:
+        player_1_speed = 0       
+
+def update_screen():
+    screen.fill("black")
+    pg.draw.line(screen, "green",
+                 screen_rect.midtop,
+                 screen_rect.midbottom)
+
+    pg.draw.ellipse(screen, "green", ball)
+
+    pg.draw.rect(screen, "green", player_1)
+    pg.draw.rect(screen, "green", player_2)
+
+    # Refreshes the screen. Everytime as the last instruction in update_screen()!
+    pg.display.update()
+
+def update_ball_position():
+    global ball_x_direction, ball_y_direction
+
+    ball.x += ball_speed_x * ball_x_direction
+    ball.y += ball_speed_y * ball_y_direction
+
+    # Left and Right
+    if ball.right >= screen_rect.right or ball.left <= 0:
+        ball_x_direction *= -1
+
+    # Top and Bottom
+    if ball.top <= screen_rect.top or ball.bottom >= screen_rect.bottom:
+        ball_y_direction *= -1
+
+# Initialize the graphics
+pg.init()
+
+# Create the game screen
+screen = pg.display.set_mode((800, 600))
+pg.display.set_caption("Pong Game!")
+
+# Create the grid(Rect object of the screen)
+screen_rect = screen.get_rect()
+
+# Clock settings
+clock = pg.time.Clock()
+
+# Ball settings
+ball = pg.Rect(0,0, 30, 30)
+ball.center = screen_rect.center
+ball_speed_x = 6
+ball_speed_y = 6
+ball_x_direction = 1
+ball_y_direction = 1
+
+# Padels
+player_1 = pg.Rect(0, 0, 15, 80)
+player_1.midleft = screen_rect.midleft
+player_2 = pg.Rect(0,0, 15,80)
+player_2.midright = screen_rect.midright
+player_1_speed = 0
+player_2_speed = 0
+
+# Event Loop
+while True:
+    check_user()
+    update_ball_position()
+    update_screen()
+    clock.tick(60)
