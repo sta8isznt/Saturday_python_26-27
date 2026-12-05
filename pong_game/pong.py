@@ -47,8 +47,26 @@ def update_screen():
     pg.draw.rect(screen, "green", player_1)
     pg.draw.rect(screen, "green", player_2)
 
+    player_1_score_img = score_font.render(str(player_1_score), True, "green")
+    player_2_score_img = score_font.render(str(player_2_score), True, "green")
+
+    screen.blit(player_1_score_img, (1/4*screen_rect.width, 20))
+    screen.blit(player_2_score_img, (3/4*screen_rect.width, 20))
+
     # Refreshes the screen. Everytime as the last instruction in update_screen()!
     pg.display.update()
+
+def reset_ball():
+    ball.center = screen_rect.center
+
+def point_won(player):
+    global player_1_score, player_2_score
+    if player == "player_1":
+        player_1_score += 1
+    else:
+        player_2_score += 1
+
+    reset_ball()
 
 def update_ball_position():
     global ball_x_direction, ball_y_direction
@@ -57,12 +75,36 @@ def update_ball_position():
     ball.y += ball_speed_y * ball_y_direction
 
     # Left and Right
-    if ball.right >= screen_rect.right or ball.left <= 0:
-        ball_x_direction *= -1
+    if ball.colliderect(player_1):
+        ball_x_direction = 1
+    if ball.colliderect(player_2):
+        ball_x_direction = -1
 
     # Top and Bottom
     if ball.top <= screen_rect.top or ball.bottom >= screen_rect.bottom:
         ball_y_direction *= -1
+
+    # Points
+    if ball.right >= screen_rect.right:
+        point_won("player_1")
+    if ball.left <= screen_rect.left:
+        point_won("player_2")
+
+def update_player_1():
+    player_1.y += player_1_speed
+
+    if player_1.top < 0:
+        player_1.top = 0
+    if player_1.bottom > screen_rect.bottom:
+        player_1.bottom = screen_rect.bottom
+
+def update_player_2():
+    player_2.y += player_2_speed
+
+    if player_2.top < 0:
+        player_2.top = 0
+    if player_2.bottom > screen_rect.bottom:
+        player_2.bottom = screen_rect.bottom    
 
 # Initialize the graphics
 pg.init()
@@ -93,9 +135,16 @@ player_2.midright = screen_rect.midright
 player_1_speed = 0
 player_2_speed = 0
 
+# Scoring System
+player_1_score = 0
+player_2_score = 0
+score_font = pg.font.Font(None, 80)
+
 # Event Loop
 while True:
     check_user()
     update_ball_position()
+    update_player_1()
+    update_player_2()
     update_screen()
     clock.tick(60)
