@@ -152,6 +152,7 @@ player_2_score = 0
 score_font = pg.font.Font(None, 80)
 
 paused = False
+message_font = pg.font.Font(None, 50)
 
 # Event Loop
 while True:
@@ -160,5 +161,7 @@ while True:
         update_ball_position()
         update_player_1()
         update_player_2()
+    else:
+        show_message("paused")
     update_screen()
     clock.tick(60)
