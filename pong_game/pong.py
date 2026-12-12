@@ -1,5 +1,6 @@
 import pygame as pg
 import sys
+import random
 
 def check_user():
     for event in pg.event.get():
@@ -57,7 +58,12 @@ def update_screen():
     pg.display.update()
 
 def reset_ball():
-    ball.center = screen_rect.center
+    global ball_x_direction, ball_y_direction
+    ball.centerx = screen_rect.centerx
+    ball.y = random.randint(10, 500)
+
+    ball_x_direction = random.choice([-1, 1])
+    ball_y_direction = random.choice([-1, 1])
 
 def point_won(player):
     global player_1_score, player_2_score
