@@ -14,7 +14,7 @@ def check_user():
             check_keyup_events(event)
 
 def check_keydown_events(event):
-    global player_2_speed, player_1_speed
+    global player_2_speed, player_1_speed, paused
     
     if event.key == pg.K_UP:
         player_2_speed = -6
@@ -23,7 +23,12 @@ def check_keydown_events(event):
     if event.key == pg.K_w:
         player_1_speed = -6
     if event.key == pg.K_s:
-        player_1_speed = 6    
+        player_1_speed = 6
+    if event.key == pg.K_SPACE:
+        if paused == False:
+            paused = True
+        else:
+            paused = False 
 
 def check_keyup_events(event):
     global player_2_speed, player_1_speed
@@ -146,11 +151,14 @@ player_1_score = 0
 player_2_score = 0
 score_font = pg.font.Font(None, 80)
 
+paused = False
+
 # Event Loop
 while True:
     check_user()
-    update_ball_position()
-    update_player_1()
-    update_player_2()
+    if paused == False:
+        update_ball_position()
+        update_player_1()
+        update_player_2()
     update_screen()
     clock.tick(60)
