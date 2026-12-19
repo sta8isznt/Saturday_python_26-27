@@ -59,6 +59,14 @@ def update_screen():
     screen.blit(player_1_score_img, (1/4*screen_rect.width, 20))
     screen.blit(player_2_score_img, (3/4*screen_rect.width, 20))
 
+    if paused == True:
+        show_message("paused")
+
+    if player_1_score >= 5:
+        show_message("player_1 won!")
+    if player_2_score >= 5:
+        show_message("player_2 won!")
+
     # Refreshes the screen. Everytime as the last instruction in update_screen()!
     pg.display.update()
 
@@ -117,6 +125,12 @@ def update_player_2():
     if player_2.bottom > screen_rect.bottom:
         player_2.bottom = screen_rect.bottom    
 
+def show_message(text):
+    message_img = message_font.render(text, True, 'yellow', 'black')
+    message_rect = message_img.get_rect()
+    message_rect.center = screen_rect.center
+    screen.blit(message_img, message_rect)
+
 # Initialize the graphics
 pg.init()
 
@@ -157,11 +171,9 @@ message_font = pg.font.Font(None, 50)
 # Event Loop
 while True:
     check_user()
-    if paused == False:
+    if paused == False and player_1_score < 5 and player_2_score < 5:
         update_ball_position()
         update_player_1()
         update_player_2()
-    else:
-        show_message("paused")
     update_screen()
     clock.tick(60)
