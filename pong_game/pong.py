@@ -14,7 +14,7 @@ def check_user():
             check_keyup_events(event)
 
 def check_keydown_events(event):
-    global player_2_speed, player_1_speed, paused
+    global player_2_speed, player_1_speed, paused, player_1_score, player_2_score
     
     if event.key == pg.K_UP:
         player_2_speed = -6
@@ -24,6 +24,10 @@ def check_keydown_events(event):
         player_1_speed = -6
     if event.key == pg.K_s:
         player_1_speed = 6
+    if event.key == pg.K_RETURN:
+        reset_ball()
+        player_1_score = 0
+        player_2_score = 0
     if event.key == pg.K_SPACE:
         if paused == False:
             paused = True
